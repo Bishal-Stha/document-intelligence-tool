@@ -4,16 +4,7 @@ Invoice extraction pipeline with embedded PDF text reading, a pluggable OCR hook
 
 ## Status
 
-Synthetic dataset ready (24 PDFs across `standard`, `compact`, and `boxed` layouts + `samples/ground_truth.json`). Four tricky invoices cover arithmetic mismatches, invalid dates, garbled OCR-like text, and missing tax lines.
-
-Regenerate samples anytime:
-
-```bash
-python scripts/generate_invoices.py
-```
-
-Building next:
-- Human-review React + Vite UI with inline edits and JSON/CSV export
+All core modules and the human-review UI are implemented. Updating final README with measured benchmark tables next.
 
 ## Quick start (coming up)
 
