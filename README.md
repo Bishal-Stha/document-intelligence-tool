@@ -13,7 +13,6 @@ python scripts/generate_invoices.py
 ```
 
 Building next:
-- Extraction, validation, and calibrated confidence scoring pipeline
 - FastAPI service with privacy-first temp upload cleanup
 - Evaluation script, pytest suite, and CI workflow
 - Human-review React + Vite UI with inline edits and JSON/CSV export
