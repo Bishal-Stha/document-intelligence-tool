@@ -4,8 +4,15 @@ Invoice extraction pipeline with embedded PDF text reading, a pluggable OCR hook
 
 ## Status
 
-Project scaffold initialized. Building next:
-- Synthetic invoice generator (24 PDFs across 3 layouts + ground truth)
+Synthetic dataset ready (24 PDFs across `standard`, `compact`, and `boxed` layouts + `samples/ground_truth.json`). Four tricky invoices cover arithmetic mismatches, invalid dates, garbled OCR-like text, and missing tax lines.
+
+Regenerate samples anytime:
+
+```bash
+python scripts/generate_invoices.py
+```
+
+Building next:
 - Extraction, validation, and calibrated confidence scoring pipeline
 - FastAPI service with privacy-first temp upload cleanup
 - Evaluation script, pytest suite, and CI workflow

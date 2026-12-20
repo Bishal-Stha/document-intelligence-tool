@@ -1,0 +1,864 @@
+[
+  {
+    "id": "inv_01",
+    "filename": "inv_01.pdf",
+    "layout": "standard",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2025-1040",
+      "invoice_date": "2025-01-01",
+      "vendor_name": "Alderbrook Cloud Systems",
+      "subtotal": 712.64,
+      "tax": 0.0,
+      "total": 712.64,
+      "line_items": [
+        {
+          "description": "Warehouse Pallet Handling",
+          "quantity": 5,
+          "unit_price": 103.54,
+          "amount": 517.7
+        },
+        {
+          "description": "Hardware Sensor Kit",
+          "quantity": 1,
+          "unit_price": 194.94,
+          "amount": 194.94
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_02",
+    "filename": "inv_02.pdf",
+    "layout": "compact",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "AB-2025-1047",
+      "invoice_date": "2025-02-04",
+      "vendor_name": "Bramble & Pine Logistics",
+      "subtotal": 2400.99,
+      "tax": 120.05,
+      "total": 2521.04,
+      "line_items": [
+        {
+          "description": "Analytics Dashboard Setup",
+          "quantity": 4,
+          "unit_price": 404.06,
+          "amount": 1616.24
+        },
+        {
+          "description": "Hardware Sensor Kit",
+          "quantity": 5,
+          "unit_price": 137.34,
+          "amount": 686.7
+        },
+        {
+          "description": "Database Backup Storage",
+          "quantity": 1,
+          "unit_price": 67.99,
+          "amount": 67.99
+        },
+        {
+          "description": "Managed DNS Service",
+          "quantity": 1,
+          "unit_price": 30.06,
+          "amount": 30.06
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_03",
+    "filename": "inv_03.pdf",
+    "layout": "boxed",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "BR-2025-1054",
+      "invoice_date": "2025-03-07",
+      "vendor_name": "Copperline Design Studio",
+      "subtotal": 1892.52,
+      "tax": 141.94,
+      "total": 2034.46,
+      "line_items": [
+        {
+          "description": "UX Wireframe Sprint",
+          "quantity": 4,
+          "unit_price": 423.82,
+          "amount": 1695.28
+        },
+        {
+          "description": "Cloud Hosting Tier B",
+          "quantity": 2,
+          "unit_price": 98.62,
+          "amount": 197.24
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_04",
+    "filename": "inv_04.pdf",
+    "layout": "standard",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "CL-2025-1061",
+      "invoice_date": "2025-04-10",
+      "vendor_name": "Driftwood Analytics LLC",
+      "subtotal": 525.42,
+      "tax": 42.03,
+      "total": 567.45,
+      "line_items": [
+        {
+          "description": "Warehouse Pallet Handling",
+          "quantity": 1,
+          "unit_price": 109.23,
+          "amount": 109.23
+        },
+        {
+          "description": "Database Backup Storage",
+          "quantity": 1,
+          "unit_price": 64.02,
+          "amount": 64.02
+        },
+        {
+          "description": "Hardware Sensor Kit",
+          "quantity": 3,
+          "unit_price": 117.39,
+          "amount": 352.17
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_05",
+    "filename": "inv_05.pdf",
+    "layout": "compact",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "DW-2025-1068",
+      "invoice_date": "2025-05-13",
+      "vendor_name": "Evergreen Supply Co.",
+      "subtotal": 914.76,
+      "tax": 75.47,
+      "total": 990.23,
+      "line_items": [
+        {
+          "description": "Managed DNS Service",
+          "quantity": 3,
+          "unit_price": 19.04,
+          "amount": 57.12
+        },
+        {
+          "description": "Analytics Dashboard Setup",
+          "quantity": 3,
+          "unit_price": 285.88,
+          "amount": 857.64
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_06",
+    "filename": "inv_06.pdf",
+    "layout": "boxed",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2025-1075",
+      "invoice_date": "2025-06-16",
+      "vendor_name": "Fieldstone IT Services",
+      "subtotal": 2639.13,
+      "tax": 263.91,
+      "total": 2903.04,
+      "line_items": [
+        {
+          "description": "API Gateway Usage",
+          "quantity": 5,
+          "unit_price": 74.86,
+          "amount": 374.3
+        },
+        {
+          "description": "Database Backup Storage",
+          "quantity": 1,
+          "unit_price": 54.78,
+          "amount": 54.78
+        },
+        {
+          "description": "Analytics Dashboard Setup",
+          "quantity": 5,
+          "unit_price": 442.01,
+          "amount": 2210.05
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_07",
+    "filename": "inv_07.pdf",
+    "layout": "standard",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "AB-2025-1082",
+      "invoice_date": "2025-07-19",
+      "vendor_name": "Granite Peak Printing",
+      "subtotal": 1481.22,
+      "tax": 0.0,
+      "total": 1481.22,
+      "line_items": [
+        {
+          "description": "Hardware Sensor Kit",
+          "quantity": 5,
+          "unit_price": 200.41,
+          "amount": 1002.05
+        },
+        {
+          "description": "Print Brochure Pack (500)",
+          "quantity": 4,
+          "unit_price": 103.47,
+          "amount": 413.88
+        },
+        {
+          "description": "Database Backup Storage",
+          "quantity": 1,
+          "unit_price": 65.29,
+          "amount": 65.29
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_08",
+    "filename": "inv_08.pdf",
+    "layout": "compact",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "BR-2025-1089",
+      "invoice_date": "2025-08-22",
+      "vendor_name": "Harborlight Security Inc.",
+      "subtotal": 706.28,
+      "tax": 35.31,
+      "total": 741.59,
+      "line_items": [
+        {
+          "description": "Cloud Hosting Tier B",
+          "quantity": 1,
+          "unit_price": 141.84,
+          "amount": 141.84
+        },
+        {
+          "description": "Hardware Sensor Kit",
+          "quantity": 4,
+          "unit_price": 141.11,
+          "amount": 564.44
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_09",
+    "filename": "inv_09.pdf",
+    "layout": "boxed",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "CL-2025-1096",
+      "invoice_date": "2025-09-25",
+      "vendor_name": "Ironbark Software Labs",
+      "subtotal": 3889.91,
+      "tax": 291.74,
+      "total": 4181.65,
+      "line_items": [
+        {
+          "description": "Security Audit Review",
+          "quantity": 4,
+          "unit_price": 485.81,
+          "amount": 1943.24
+        },
+        {
+          "description": "API Gateway Usage",
+          "quantity": 5,
+          "unit_price": 52.59,
+          "amount": 262.95
+        },
+        {
+          "description": "UX Wireframe Sprint",
+          "quantity": 4,
+          "unit_price": 420.93,
+          "amount": 1683.72
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_10",
+    "filename": "inv_10.pdf",
+    "layout": "standard",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "DW-2025-1103",
+      "invoice_date": "2025-10-01",
+      "vendor_name": "Juniper Field Advisory",
+      "subtotal": 1178.01,
+      "tax": 94.24,
+      "total": 1272.25,
+      "line_items": [
+        {
+          "description": "Hardware Sensor Kit",
+          "quantity": 4,
+          "unit_price": 184.64,
+          "amount": 738.56
+        },
+        {
+          "description": "Managed DNS Service",
+          "quantity": 4,
+          "unit_price": 36.19,
+          "amount": 144.76
+        },
+        {
+          "description": "Compliance Training Seat",
+          "quantity": 3,
+          "unit_price": 98.23,
+          "amount": 294.69
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_11",
+    "filename": "inv_11.pdf",
+    "layout": "compact",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2025-1110",
+      "invoice_date": "2025-11-04",
+      "vendor_name": "Alderbrook Cloud Systems",
+      "subtotal": 3013.9,
+      "tax": 248.65,
+      "total": 3262.55,
+      "line_items": [
+        {
+          "description": "Cloud Hosting Tier B",
+          "quantity": 5,
+          "unit_price": 174.69,
+          "amount": 873.45
+        },
+        {
+          "description": "Frontend Support Retainer",
+          "quantity": 5,
+          "unit_price": 428.09,
+          "amount": 2140.45
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_12",
+    "filename": "inv_12.pdf",
+    "layout": "boxed",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "AB-2025-1117",
+      "invoice_date": "2025-12-07",
+      "vendor_name": "Bramble & Pine Logistics",
+      "subtotal": 4216.29,
+      "tax": 421.63,
+      "total": 4637.92,
+      "line_items": [
+        {
+          "description": "Security Audit Review",
+          "quantity": 4,
+          "unit_price": 404.51,
+          "amount": 1618.04
+        },
+        {
+          "description": "Print Brochure Pack (500)",
+          "quantity": 4,
+          "unit_price": 125.6,
+          "amount": 502.4
+        },
+        {
+          "description": "UX Wireframe Sprint",
+          "quantity": 5,
+          "unit_price": 419.17,
+          "amount": 2095.85
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_13",
+    "filename": "inv_13.pdf",
+    "layout": "standard",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "BR-2025-1124",
+      "invoice_date": "2025-01-10",
+      "vendor_name": "Copperline Design Studio",
+      "subtotal": 622.92,
+      "tax": 0.0,
+      "total": 622.92,
+      "line_items": [
+        {
+          "description": "Print Brochure Pack (500)",
+          "quantity": 4,
+          "unit_price": 133.76,
+          "amount": 535.04
+        },
+        {
+          "description": "Warehouse Pallet Handling",
+          "quantity": 1,
+          "unit_price": 87.88,
+          "amount": 87.88
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_14",
+    "filename": "inv_14.pdf",
+    "layout": "compact",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "CL-2025-1131",
+      "invoice_date": "2025-02-13",
+      "vendor_name": "Driftwood Analytics LLC",
+      "subtotal": 3310.06,
+      "tax": 165.5,
+      "total": 3475.56,
+      "line_items": [
+        {
+          "description": "Hardware Sensor Kit",
+          "quantity": 4,
+          "unit_price": 189.52,
+          "amount": 758.08
+        },
+        {
+          "description": "Print Brochure Pack (500)",
+          "quantity": 4,
+          "unit_price": 135.51,
+          "amount": 542.04
+        },
+        {
+          "description": "UX Wireframe Sprint",
+          "quantity": 3,
+          "unit_price": 490.98,
+          "amount": 1472.94
+        },
+        {
+          "description": "Frontend Support Retainer",
+          "quantity": 3,
+          "unit_price": 179.0,
+          "amount": 537.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_15",
+    "filename": "inv_15.pdf",
+    "layout": "boxed",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "DW-2025-1138",
+      "invoice_date": "2025-03-16",
+      "vendor_name": "Evergreen Supply Co.",
+      "subtotal": 2154.87,
+      "tax": 161.62,
+      "total": 2316.49,
+      "line_items": [
+        {
+          "description": "Database Backup Storage",
+          "quantity": 1,
+          "unit_price": 25.01,
+          "amount": 25.01
+        },
+        {
+          "description": "Frontend Support Retainer",
+          "quantity": 5,
+          "unit_price": 313.98,
+          "amount": 1569.9
+        },
+        {
+          "description": "UX Wireframe Sprint",
+          "quantity": 1,
+          "unit_price": 403.04,
+          "amount": 403.04
+        },
+        {
+          "description": "Cloud Hosting Tier B",
+          "quantity": 2,
+          "unit_price": 78.46,
+          "amount": 156.92
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_16",
+    "filename": "inv_16.pdf",
+    "layout": "standard",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2025-1145",
+      "invoice_date": "2025-04-19",
+      "vendor_name": "Fieldstone IT Services",
+      "subtotal": 1523.48,
+      "tax": 121.88,
+      "total": 1645.36,
+      "line_items": [
+        {
+          "description": "Cloud Hosting Tier B",
+          "quantity": 2,
+          "unit_price": 45.69,
+          "amount": 91.38
+        },
+        {
+          "description": "Hardware Sensor Kit",
+          "quantity": 5,
+          "unit_price": 154.66,
+          "amount": 773.3
+        },
+        {
+          "description": "Print Brochure Pack (500)",
+          "quantity": 4,
+          "unit_price": 116.73,
+          "amount": 466.92
+        },
+        {
+          "description": "Warehouse Pallet Handling",
+          "quantity": 2,
+          "unit_price": 95.94,
+          "amount": 191.88
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_17",
+    "filename": "inv_17.pdf",
+    "layout": "compact",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "AB-2025-1152",
+      "invoice_date": "2025-05-22",
+      "vendor_name": "Granite Peak Printing",
+      "subtotal": 2910.26,
+      "tax": 240.1,
+      "total": 3150.36,
+      "line_items": [
+        {
+          "description": "Analytics Dashboard Setup",
+          "quantity": 5,
+          "unit_price": 263.66,
+          "amount": 1318.3
+        },
+        {
+          "description": "Frontend Support Retainer",
+          "quantity": 4,
+          "unit_price": 350.57,
+          "amount": 1402.28
+        },
+        {
+          "description": "Compliance Training Seat",
+          "quantity": 2,
+          "unit_price": 94.84,
+          "amount": 189.68
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_18",
+    "filename": "inv_18.pdf",
+    "layout": "boxed",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "BR-2025-1159",
+      "invoice_date": "2025-06-25",
+      "vendor_name": "Harborlight Security Inc.",
+      "subtotal": 708.68,
+      "tax": 70.87,
+      "total": 779.55,
+      "line_items": [
+        {
+          "description": "Print Brochure Pack (500)",
+          "quantity": 2,
+          "unit_price": 104.0,
+          "amount": 208.0
+        },
+        {
+          "description": "Hardware Sensor Kit",
+          "quantity": 2,
+          "unit_price": 128.88,
+          "amount": 257.76
+        },
+        {
+          "description": "Database Backup Storage",
+          "quantity": 1,
+          "unit_price": 52.25,
+          "amount": 52.25
+        },
+        {
+          "description": "Analytics Dashboard Setup",
+          "quantity": 1,
+          "unit_price": 190.67,
+          "amount": 190.67
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_19",
+    "filename": "inv_19.pdf",
+    "layout": "standard",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "CL-2026-1166",
+      "invoice_date": "2026-07-01",
+      "vendor_name": "Ironbark Software Labs",
+      "subtotal": 714.15,
+      "tax": 0.0,
+      "total": 714.15,
+      "line_items": [
+        {
+          "description": "Managed DNS Service",
+          "quantity": 1,
+          "unit_price": 39.44,
+          "amount": 39.44
+        },
+        {
+          "description": "Warehouse Pallet Handling",
+          "quantity": 3,
+          "unit_price": 106.21,
+          "amount": 318.63
+        },
+        {
+          "description": "Cloud Hosting Tier B",
+          "quantity": 4,
+          "unit_price": 89.02,
+          "amount": 356.08
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_20",
+    "filename": "inv_20.pdf",
+    "layout": "compact",
+    "category": "clean",
+    "tricky_reason": null,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "DW-2026-1173",
+      "invoice_date": "2026-08-04",
+      "vendor_name": "Juniper Field Advisory",
+      "subtotal": 2129.44,
+      "tax": 106.47,
+      "total": 2235.91,
+      "line_items": [
+        {
+          "description": "UX Wireframe Sprint",
+          "quantity": 5,
+          "unit_price": 405.58,
+          "amount": 2027.9
+        },
+        {
+          "description": "Compliance Training Seat",
+          "quantity": 2,
+          "unit_price": 50.77,
+          "amount": 101.54
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_21",
+    "filename": "inv_21.pdf",
+    "layout": "standard",
+    "category": "tricky",
+    "tricky_reason": "arithmetic_total_mismatch",
+    "expected_issues": [
+      "total_mismatch"
+    ],
+    "fields": {
+      "invoice_number": "INV-2026-1180",
+      "invoice_date": "2026-09-07",
+      "vendor_name": "Alderbrook Cloud Systems",
+      "subtotal": 2171.88,
+      "tax": 162.89,
+      "total": 2353.27,
+      "line_items": [
+        {
+          "description": "Security Audit Review",
+          "quantity": 4,
+          "unit_price": 439.29,
+          "amount": 1757.16
+        },
+        {
+          "description": "Database Backup Storage",
+          "quantity": 1,
+          "unit_price": 63.31,
+          "amount": 63.31
+        },
+        {
+          "description": "Analytics Dashboard Setup",
+          "quantity": 1,
+          "unit_price": 234.63,
+          "amount": 234.63
+        },
+        {
+          "description": "Warehouse Pallet Handling",
+          "quantity": 2,
+          "unit_price": 58.39,
+          "amount": 116.78
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_22",
+    "filename": "inv_22.pdf",
+    "layout": "compact",
+    "category": "tricky",
+    "tricky_reason": "subtotal_mismatch",
+    "expected_issues": [
+      "subtotal_mismatch",
+      "total_mismatch"
+    ],
+    "fields": {
+      "invoice_number": "AB-2026-1187",
+      "invoice_date": "2026-10-10",
+      "vendor_name": "Bramble & Pine Logistics",
+      "subtotal": 4304.26,
+      "tax": 346.34,
+      "total": 4675.6,
+      "line_items": [
+        {
+          "description": "Cloud Hosting Tier B",
+          "quantity": 1,
+          "unit_price": 62.43,
+          "amount": 62.43
+        },
+        {
+          "description": "UX Wireframe Sprint",
+          "quantity": 5,
+          "unit_price": 285.62,
+          "amount": 1428.1
+        },
+        {
+          "description": "Security Audit Review",
+          "quantity": 5,
+          "unit_price": 557.85,
+          "amount": 2789.25
+        },
+        {
+          "description": "Managed DNS Service",
+          "quantity": 2,
+          "unit_price": 24.74,
+          "amount": 49.48
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_23",
+    "filename": "inv_23.pdf",
+    "layout": "boxed",
+    "category": "tricky",
+    "tricky_reason": "garbled_number_and_invalid_date",
+    "expected_issues": [
+      "invalid_date",
+      "missing_required"
+    ],
+    "fields": {
+      "invoice_number": "BR-2026-1194",
+      "invoice_date": "2026-11-13",
+      "vendor_name": "Copperline Design Studio",
+      "subtotal": 342.98,
+      "tax": 28.3,
+      "total": 371.28,
+      "line_items": [
+        {
+          "description": "Database Backup Storage",
+          "quantity": 4,
+          "unit_price": 62.31,
+          "amount": 249.24
+        },
+        {
+          "description": "Print Brochure Pack (500)",
+          "quantity": 1,
+          "unit_price": 93.74,
+          "amount": 93.74
+        }
+      ]
+    }
+  },
+  {
+    "id": "inv_24",
+    "filename": "inv_24.pdf",
+    "layout": "standard",
+    "category": "tricky",
+    "tricky_reason": "missing_tax_and_garbled_total",
+    "expected_issues": [
+      "missing_required"
+    ],
+    "fields": {
+      "invoice_number": "CL-2026-1201",
+      "invoice_date": "2026-12-16",
+      "vendor_name": "Driftwood Analytics LLC",
+      "subtotal": 1214.57,
+      "tax": 121.46,
+      "total": 1336.03,
+      "line_items": [
+        {
+          "description": "Warehouse Pallet Handling",
+          "quantity": 3,
+          "unit_price": 89.79,
+          "amount": 269.37
+        },
+        {
+          "description": "Frontend Support Retainer",
+          "quantity": 4,
+          "unit_price": 236.3,
+          "amount": 945.2
+        }
+      ]
+    }
+  }
+]
