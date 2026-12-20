@@ -1,0 +1,44 @@
+Document Intelligence Tool - Synthetic Evaluation Summary
+==========================================================
+Documents: 24 total (20 clean, 4 tricky)
+
+Field                     All      Clean     Tricky
+--------------------------------------------------
+invoice_number      95.8% (23/24)   100.0%    75.0%
+invoice_date        95.8% (23/24)   100.0%    75.0%
+vendor_name        100.0% (24/24)   100.0%   100.0%
+subtotal           100.0% (24/24)   100.0%   100.0%
+tax                 95.8% (23/24)   100.0%    75.0%
+total               95.8% (23/24)   100.0%    75.0%
+line_items         100.0% (24/24)   100.0%   100.0%
+
+Review Routing
+--------------------------------------------------
+Tricky invoices flagged for review: 4/4 (100.0%)
+Clean invoices falsely flagged:     0/20 (0.0%)
+
+Confidence Calibration
+--------------------------------------------------
+Correct fields (n=164):   mean confidence = 0.9413
+Incorrect fields (n=4):  mean confidence = 0.1525
+Confidence gap (correct - incorrect): +0.7888
+Brier score (lower is better):        0.0109
+Correct > Incorrect check:            PASS
+
+Flagged / Failed Documents
+--------------------------------------------------
+- inv_21 (standard, arithmetic_total_mismatch): overall_conf=0.666, needs_review=True
+    validation [total_mismatch] total: Printed total ($2,353.27) does not match subtotal + tax ($2,334.77).
+- inv_22 (compact, subtotal_mismatch): overall_conf=0.634, needs_review=True
+    validation [subtotal_mismatch] subtotal: Printed subtotal ($4,304.26) does not match sum of line items ($4,329.26).
+    validation [total_mismatch] total: Printed total ($4,675.60) does not match subtotal + tax ($4,650.60).
+- inv_23 (boxed, garbled_number_and_invalid_date): overall_conf=0.548, needs_review=True
+    extraction miss [invoice_number]: predicted=None expected='BR-2026-1194' conf=0.180
+    extraction miss [invoice_date]: predicted='2025-13-42' expected='2026-11-13' conf=0.250
+    validation [missing_required] invoice_number: Corrupted invoice number token detected: '???-##81'
+    validation [invalid_date] invoice_date: Date '2025-13-42' is not a valid calendar date.
+- inv_24 (standard, missing_tax_and_garbled_total): overall_conf=0.460, needs_review=True
+    extraction miss [tax]: predicted=None expected=121.46 conf=0.000
+    extraction miss [total]: predicted=None expected=1336.03 conf=0.180
+    validation [missing_required] tax: Tax line not found.
+    validation [missing_required] total: Detected garbled/OCR-degraded total text: '$l,336.O3'

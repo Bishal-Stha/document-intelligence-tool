@@ -1,0 +1,419 @@
+{
+  "document_count": 24,
+  "clean_count": 20,
+  "tricky_count": 4,
+  "per_field_accuracy": {
+    "invoice_number": {
+      "exact_match": 0.9583,
+      "correct": 23,
+      "total": 24,
+      "clean_exact_match": 1.0,
+      "tricky_exact_match": 0.75
+    },
+    "invoice_date": {
+      "exact_match": 0.9583,
+      "correct": 23,
+      "total": 24,
+      "clean_exact_match": 1.0,
+      "tricky_exact_match": 0.75
+    },
+    "vendor_name": {
+      "exact_match": 1.0,
+      "correct": 24,
+      "total": 24,
+      "clean_exact_match": 1.0,
+      "tricky_exact_match": 1.0
+    },
+    "subtotal": {
+      "exact_match": 1.0,
+      "correct": 24,
+      "total": 24,
+      "clean_exact_match": 1.0,
+      "tricky_exact_match": 1.0
+    },
+    "tax": {
+      "exact_match": 0.9583,
+      "correct": 23,
+      "total": 24,
+      "clean_exact_match": 1.0,
+      "tricky_exact_match": 0.75
+    },
+    "total": {
+      "exact_match": 0.9583,
+      "correct": 23,
+      "total": 24,
+      "clean_exact_match": 1.0,
+      "tricky_exact_match": 0.75
+    },
+    "line_items": {
+      "exact_match": 1.0,
+      "correct": 24,
+      "total": 24,
+      "clean_exact_match": 1.0,
+      "tricky_exact_match": 1.0
+    }
+  },
+  "review_routing": {
+    "tricky_flagged_for_review": 4,
+    "tricky_total": 4,
+    "tricky_recall": 1.0,
+    "clean_flagged_for_review": 0,
+    "clean_total": 20,
+    "clean_false_positive_rate": 0.0
+  },
+  "confidence_calibration": {
+    "correct_field_count": 164,
+    "incorrect_field_count": 4,
+    "mean_confidence_correct": 0.9413,
+    "mean_confidence_incorrect": 0.1525,
+    "gap": 0.7888,
+    "brier_score": 0.0109,
+    "calibrated_ordering_ok": true
+  },
+  "failures_and_flagged": [
+    {
+      "id": "inv_21",
+      "layout": "standard",
+      "category": "tricky",
+      "tricky_reason": "arithmetic_total_mismatch",
+      "overall_confidence": 0.666,
+      "needs_review": true,
+      "mismatches": [],
+      "validation_issues": [
+        {
+          "code": "total_mismatch",
+          "severity": "error",
+          "field": "total",
+          "message": "Printed total ($2,353.27) does not match subtotal + tax ($2,334.77).",
+          "expected": 2334.77,
+          "actual": 2353.27
+        }
+      ]
+    },
+    {
+      "id": "inv_22",
+      "layout": "compact",
+      "category": "tricky",
+      "tricky_reason": "subtotal_mismatch",
+      "overall_confidence": 0.634,
+      "needs_review": true,
+      "mismatches": [],
+      "validation_issues": [
+        {
+          "code": "subtotal_mismatch",
+          "severity": "error",
+          "field": "subtotal",
+          "message": "Printed subtotal ($4,304.26) does not match sum of line items ($4,329.26).",
+          "expected": 4329.26,
+          "actual": 4304.26
+        },
+        {
+          "code": "total_mismatch",
+          "severity": "error",
+          "field": "total",
+          "message": "Printed total ($4,675.60) does not match subtotal + tax ($4,650.60).",
+          "expected": 4650.6,
+          "actual": 4675.6
+        }
+      ]
+    },
+    {
+      "id": "inv_23",
+      "layout": "boxed",
+      "category": "tricky",
+      "tricky_reason": "garbled_number_and_invalid_date",
+      "overall_confidence": 0.548,
+      "needs_review": true,
+      "mismatches": [
+        {
+          "field": "invoice_number",
+          "expected": "BR-2026-1194",
+          "predicted": null,
+          "confidence": 0.18
+        },
+        {
+          "field": "invoice_date",
+          "expected": "2026-11-13",
+          "predicted": "2025-13-42",
+          "confidence": 0.25
+        }
+      ],
+      "validation_issues": [
+        {
+          "code": "missing_required",
+          "severity": "error",
+          "field": "invoice_number",
+          "message": "Corrupted invoice number token detected: '???-##81'",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "code": "invalid_date",
+          "severity": "error",
+          "field": "invoice_date",
+          "message": "Date '2025-13-42' is not a valid calendar date.",
+          "expected": null,
+          "actual": "2025-13-42"
+        }
+      ]
+    },
+    {
+      "id": "inv_24",
+      "layout": "standard",
+      "category": "tricky",
+      "tricky_reason": "missing_tax_and_garbled_total",
+      "overall_confidence": 0.46,
+      "needs_review": true,
+      "mismatches": [
+        {
+          "field": "tax",
+          "expected": 121.46,
+          "predicted": null,
+          "confidence": 0.0
+        },
+        {
+          "field": "total",
+          "expected": 1336.03,
+          "predicted": null,
+          "confidence": 0.18
+        }
+      ],
+      "validation_issues": [
+        {
+          "code": "missing_required",
+          "severity": "error",
+          "field": "tax",
+          "message": "Tax line not found.",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "code": "missing_required",
+          "severity": "error",
+          "field": "total",
+          "message": "Detected garbled/OCR-degraded total text: '$l,336.O3'",
+          "expected": null,
+          "actual": null
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "inv_01",
+      "layout": "standard",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_02",
+      "layout": "compact",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_03",
+      "layout": "boxed",
+      "category": "clean",
+      "overall_confidence": 0.956,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_04",
+      "layout": "standard",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_05",
+      "layout": "compact",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_06",
+      "layout": "boxed",
+      "category": "clean",
+      "overall_confidence": 0.956,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_07",
+      "layout": "standard",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_08",
+      "layout": "compact",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_09",
+      "layout": "boxed",
+      "category": "clean",
+      "overall_confidence": 0.956,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_10",
+      "layout": "standard",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_11",
+      "layout": "compact",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_12",
+      "layout": "boxed",
+      "category": "clean",
+      "overall_confidence": 0.956,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_13",
+      "layout": "standard",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_14",
+      "layout": "compact",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_15",
+      "layout": "boxed",
+      "category": "clean",
+      "overall_confidence": 0.956,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_16",
+      "layout": "standard",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_17",
+      "layout": "compact",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_18",
+      "layout": "boxed",
+      "category": "clean",
+      "overall_confidence": 0.956,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_19",
+      "layout": "standard",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_20",
+      "layout": "compact",
+      "category": "clean",
+      "overall_confidence": 0.947,
+      "needs_review": false,
+      "issue_count": 0,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_21",
+      "layout": "standard",
+      "category": "tricky",
+      "overall_confidence": 0.666,
+      "needs_review": true,
+      "issue_count": 1,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_22",
+      "layout": "compact",
+      "category": "tricky",
+      "overall_confidence": 0.634,
+      "needs_review": true,
+      "issue_count": 2,
+      "mismatch_count": 0
+    },
+    {
+      "id": "inv_23",
+      "layout": "boxed",
+      "category": "tricky",
+      "overall_confidence": 0.548,
+      "needs_review": true,
+      "issue_count": 2,
+      "mismatch_count": 2
+    },
+    {
+      "id": "inv_24",
+      "layout": "standard",
+      "category": "tricky",
+      "overall_confidence": 0.46,
+      "needs_review": true,
+      "issue_count": 2,
+      "mismatch_count": 2
+    }
+  ]
+}

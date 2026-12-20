@@ -13,7 +13,6 @@ python scripts/generate_invoices.py
 ```
 
 Building next:
-- Evaluation script, pytest suite, and CI workflow
 - Human-review React + Vite UI with inline edits and JSON/CSV export
 
 ## Quick start (coming up)
