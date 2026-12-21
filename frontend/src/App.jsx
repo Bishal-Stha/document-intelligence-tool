@@ -22,6 +22,15 @@ const FIELD_LABELS = {
 
 const NUMERIC_FIELDS = new Set(["subtotal", "tax", "total"]);
 
+function resolveBand(confidence, fallbackBand) {
+  if (typeof confidence === "number" && !Number.isNaN(confidence)) {
+    if (confidence >= 0.85) return "high";
+    if (confidence >= 0.75) return "medium";
+    return "low";
+  }
+  return fallbackBand || "low";
+}
+
 function bandClass(band) {
   if (band === "high") return "badge badge-high";
   if (band === "medium") return "badge badge-medium";
@@ -51,6 +60,65 @@ function downloadBlob(blob, filename) {
   URL.revokeObjectURL(url);
 }
 
+/* Crisp inline SVG icons */
+function IconDocument() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <polyline points="14 2 14 8 20 8" />
+      <line x1="8" y1="13" x2="16" y2="13" />
+      <line x1="8" y1="17" x2="13" y2="17" />
+    </svg>
+  );
+}
+
+function IconUpload() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="17 8 12 3 7 8" />
+      <line x1="12" y1="3" x2="12" y2="15" />
+    </svg>
+  );
+}
+
+function IconDownload() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
+    </svg>
+  );
+}
+
+function IconCheckCircle() {
+  return (
+    <svg className="banner-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+      <polyline points="22 4 12 14.01 9 11.01" />
+    </svg>
+  );
+}
+
+function IconAlertTriangle() {
+  return (
+    <svg className="banner-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+  );
+}
+
+function IconShield() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    </svg>
+  );
+}
+
 export default function App() {
   const [samples, setSamples] = useState([]);
   const [sampleFilter, setSampleFilter] = useState("all");
@@ -62,6 +130,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [dragActive, setDragActive] = useState(false);
   const [showRaw, setShowRaw] = useState(false);
+  const [copiedRaw, setCopiedRaw] = useState(false);
   const [health, setHealth] = useState(null);
   const fileInputRef = useRef(null);
 
@@ -80,9 +149,7 @@ export default function App() {
       .catch((err) => setError(err.message));
   }, []);
 
-  function applyResult(data, sampleId = null) {
-    setResult(data);
-    setSelectedSampleId(sampleId);
+  function syncEditableState(data) {
     const initialFields = {};
     for (const key of FIELD_ORDER) {
       const raw = data.fields?.[key]?.value;
@@ -97,7 +164,19 @@ export default function App() {
         amount: String(item.amount),
       }))
     );
+  }
+
+  function applyResult(data, sampleId = null) {
+    setResult(data);
+    setSelectedSampleId(sampleId);
+    syncEditableState(data);
+    setCopiedRaw(false);
     setError("");
+  }
+
+  function handleResetEdits() {
+    if (!result) return;
+    syncEditableState(result);
   }
 
   async function handleSelectSample(sampleId) {
@@ -163,6 +242,17 @@ export default function App() {
 
   function handleRemoveLineItem(idx) {
     setEditedItems((prev) => prev.filter((_, i) => i !== idx));
+  }
+
+  async function handleCopyRaw() {
+    if (!result?.raw_text_preview) return;
+    try {
+      await navigator.clipboard.writeText(result.raw_text_preview);
+      setCopiedRaw(true);
+      setTimeout(() => setCopiedRaw(false), 1800);
+    } catch {
+      // Ignore clipboard permission errors
+    }
   }
 
   // Live arithmetic re-check whenever user edits numbers
@@ -252,6 +342,12 @@ export default function App() {
     }
   }
 
+  const sampleCounts = useMemo(() => {
+    const clean = samples.filter((s) => s.category === "clean").length;
+    const tricky = samples.filter((s) => s.category === "tricky").length;
+    return { all: samples.length, clean, tricky };
+  }, [samples]);
+
   const filteredSamples = useMemo(() => {
     if (sampleFilter === "all") return samples;
     return samples.filter((s) => s.category === sampleFilter);
@@ -266,27 +362,62 @@ export default function App() {
     }).length;
   }, [result, editedValues]);
 
+  const featuredClean = useMemo(
+    () => samples.find((s) => s.category === "clean"),
+    [samples]
+  );
+  const featuredTricky = useMemo(
+    () => samples.find((s) => s.id === "inv_21") || samples.find((s) => s.category === "tricky"),
+    [samples]
+  );
+
   return (
     <div className="app-shell">
       <header className="topbar">
-        <div>
-          <h1>Document Intelligence — Invoice Review</h1>
-          <p>
-            Extract fields, inspect calibrated confidence scores, fix flagged values inline, and export clean JSON/CSV.
-          </p>
+        <div className="brand-group">
+          <div className="brand-icon">
+            <IconDocument />
+          </div>
+          <div>
+            <h1>Document Intelligence</h1>
+            <p>
+              Extract invoice fields, inspect calibrated confidence scores, fix flagged values inline, and export clean JSON/CSV.
+            </p>
+          </div>
         </div>
-        <div className="privacy-pill" title="Backend deletes uploaded temp files inside a finally block immediately after processing.">
-          Privacy-first: uploads deleted after processing
+        <div className="topbar-pills">
+          <div className="status-pill" title={health ? "Extraction API online" : "Checking API status"}>
+            <span className={`status-dot ${health ? "" : "offline"}`} />
+            {health ? "API Ready" : "Connecting..."}
+          </div>
+          <div
+            className="privacy-pill"
+            title="Backend deletes uploaded temp files inside a finally block immediately after processing."
+          >
+            <IconShield />
+            Zero-retention uploads
+          </div>
         </div>
       </header>
 
       <div className="workspace">
-        <aside>
+        <aside className="sidebar">
           <section className="card">
-            <h2 className="section-title">Upload invoice</h2>
+            <h2 className="section-title">
+              <span>Upload invoice</span>
+              <span className="badge badge-neutral">Max 10 MB</span>
+            </h2>
             <div
               className={`dropzone ${dragActive ? "active" : ""}`}
+              role="button"
+              tabIndex={0}
               onClick={() => fileInputRef.current?.click()}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  fileInputRef.current?.click();
+                }
+              }}
               onDragOver={(e) => {
                 e.preventDefault();
                 setDragActive(true);
@@ -298,12 +429,20 @@ export default function App() {
                 handleFileUpload(e.dataTransfer.files?.[0]);
               }}
             >
-              <strong>Drop a PDF, PNG, or JPG</strong>
-              <span>
+              <div className="dropzone-icon">
+                <IconUpload />
+              </div>
+              <strong>Drop invoice here or click to browse</strong>
+              <span className="dropzone-hint">
                 {health && !health.tesseract_available
                   ? "Embedded PDFs supported (Tesseract optional for images)"
-                  : "or click to browse local file"}
+                  : "Supports embedded PDFs and scanned images"}
               </span>
+              <div className="format-pills">
+                <span className="format-pill">PDF</span>
+                <span className="format-pill">PNG</span>
+                <span className="format-pill">JPG</span>
+              </div>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -322,41 +461,55 @@ export default function App() {
               <span>Synthetic samples</span>
               <span className="badge badge-neutral">{samples.length}</span>
             </h2>
-            <div className="sample-filter">
-              {["all", "clean", "tricky"].map((f) => (
+            <div className="sample-filter" role="tablist" aria-label="Filter samples">
+              {[
+                { id: "all", label: `All (${sampleCounts.all})` },
+                { id: "clean", label: `Clean (${sampleCounts.clean})` },
+                { id: "tricky", label: `Tricky (${sampleCounts.tricky})` },
+              ].map((f) => (
                 <button
-                  key={f}
+                  key={f.id}
                   type="button"
-                  className={`filter-btn ${sampleFilter === f ? "active" : ""}`}
-                  onClick={() => setSampleFilter(f)}
+                  role="tab"
+                  aria-selected={sampleFilter === f.id}
+                  className={`filter-btn ${sampleFilter === f.id ? "active" : ""}`}
+                  onClick={() => setSampleFilter(f.id)}
                 >
-                  {f.charAt(0).toUpperCase() + f.slice(1)}
+                  {f.label}
                 </button>
               ))}
             </div>
             <div className="sample-list">
-              {filteredSamples.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  className={`sample-item ${selectedSampleId === s.id ? "selected" : ""}`}
-                  onClick={() => handleSelectSample(s.id)}
-                >
-                  <div className="sample-row">
-                    <span className="sample-name">{s.filename}</span>
-                    <span
-                      className={`badge ${
-                        s.category === "tricky" ? "badge-low" : "badge-high"
-                      }`}
-                    >
-                      {s.category}
-                    </span>
-                  </div>
-                  <span className="sample-meta">
-                    {s.layout} layout{s.tricky_reason ? ` · ${s.tricky_reason.replaceAll("_", " ")}` : ""}
-                  </span>
-                </button>
-              ))}
+              {filteredSamples.map((s) => {
+                const isTricky = s.category === "tricky";
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={`sample-item ${selectedSampleId === s.id ? "selected" : ""}`}
+                    onClick={() => handleSelectSample(s.id)}
+                  >
+                    <div className="sample-row">
+                      <span className="sample-name">{s.filename}</span>
+                      <span className={`badge ${isTricky ? "badge-low" : "badge-high"}`}>
+                        <span className="badge-dot" />
+                        {isTricky ? "Tricky" : "Clean"}
+                      </span>
+                    </div>
+                    <div className="sample-meta">
+                      <span>{s.layout} layout</span>
+                      {s.tricky_reason && (
+                        <>
+                          <span>·</span>
+                          <span className="sample-reason">
+                            {s.tricky_reason.replaceAll("_", " ")}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </section>
         </aside>
@@ -364,12 +517,14 @@ export default function App() {
         <main>
           {error && (
             <div className="banner banner-warn" role="alert" style={{ marginTop: 0, marginBottom: 16 }}>
-              {error}
+              <IconAlertTriangle />
+              <div>{error}</div>
             </div>
           )}
 
           {loading && (
             <div className="card empty-state">
+              <div className="spinner" aria-hidden="true" />
               <h2>Extracting invoice fields...</h2>
               <p>Running text extraction, validation rules, and confidence calibration.</p>
             </div>
@@ -377,11 +532,36 @@ export default function App() {
 
           {!loading && !result && (
             <div className="card empty-state">
+              <div className="empty-icon">
+                <IconDocument />
+              </div>
               <h2>Select a sample or upload an invoice PDF</h2>
               <p>
-                Try <strong>inv_21.pdf</strong> (arithmetic total mismatch) or{" "}
-                <strong>inv_23.pdf</strong> (garbled invoice number & invalid date) to see confidence capping and human-review flags.
+                Try a clean invoice or a tricky edge case like <strong>inv_21.pdf</strong> (arithmetic total mismatch) or{" "}
+                <strong>inv_23.pdf</strong> (garbled invoice number &amp; invalid date) to inspect confidence capping and human-review alerts.
               </p>
+              {(featuredClean || featuredTricky) && (
+                <div className="quick-samples">
+                  {featuredClean && (
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() => handleSelectSample(featuredClean.id)}
+                    >
+                      Try clean: {featuredClean.filename}
+                    </button>
+                  )}
+                  {featuredTricky && (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => handleSelectSample(featuredTricky.id)}
+                    >
+                      Try tricky: {featuredTricky.filename}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           )}
 
@@ -396,17 +576,17 @@ export default function App() {
                     </div>
                     <div className="stat">
                       <span className="stat-label">Status</span>
-                      <span
-                        className={`badge ${
-                          result.needs_review ? "badge-low" : "badge-high"
-                        }`}
-                      >
+                      <span className={`badge ${result.needs_review ? "badge-low" : "badge-high"}`}>
+                        <span className="badge-dot" />
                         {result.needs_review ? "Needs review" : "Ready"}
                       </span>
                     </div>
                     <div className="stat">
                       <span className="stat-label">Overall confidence</span>
-                      <span className="stat-value">{pct(result.overall_confidence)}</span>
+                      <span className={bandClass(resolveBand(result.overall_confidence))}>
+                        <span className="badge-dot" />
+                        {pct(result.overall_confidence)}
+                      </span>
                     </div>
                     <div className="stat">
                       <span className="stat-label">Alerts</span>
@@ -415,16 +595,23 @@ export default function App() {
                     {editedCount > 0 && (
                       <div className="stat">
                         <span className="stat-label">Edits</span>
-                        <span className="badge badge-neutral">{editedCount} modified</span>
+                        <span className="badge badge-info">{editedCount} modified</span>
                       </div>
                     )}
                   </div>
 
                   <div className="actions">
+                    {editedCount > 0 && (
+                      <button type="button" className="btn btn-ghost btn-small" onClick={handleResetEdits}>
+                        Reset edits
+                      </button>
+                    )}
                     <button type="button" className="btn" onClick={handleExportJson}>
+                      <IconDownload />
                       Export JSON
                     </button>
                     <button type="button" className="btn btn-primary" onClick={handleExportCsv}>
+                      <IconDownload />
                       Export CSV
                     </button>
                   </div>
@@ -432,23 +619,60 @@ export default function App() {
 
                 {liveMath && liveMath.checks.length > 0 && (
                   <div className={`banner ${liveMath.allOk ? "banner-ok" : "banner-warn"}`}>
-                    <strong>Live arithmetic check:</strong>{" "}
-                    {liveMath.checks.map((c, idx) => (
-                      <span key={idx}>
-                        {idx > 0 ? " · " : ""}
-                        {c.ok ? "PASS" : "FAIL"} — {c.label}
-                        {!c.ok ? ` (off by $${c.diff.toFixed(2)})` : ""}
-                      </span>
-                    ))}
+                    {liveMath.allOk ? <IconCheckCircle /> : <IconAlertTriangle />}
+                    <div>
+                      <strong>Live arithmetic check:</strong>{" "}
+                      {liveMath.checks.map((c, idx) => (
+                        <span key={idx}>
+                          {idx > 0 ? " · " : ""}
+                          <strong>{c.ok ? "PASS" : "FAIL"}</strong> — {c.label}
+                          {!c.ok ? ` (off by $${c.diff.toFixed(2)})` : ""}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 )}
               </section>
 
+              {result.validation_issues.length > 0 && (
+                <section className="card">
+                  <h2 className="section-title">
+                    <span className="section-title-left">
+                      Validation alerts
+                      <span className="badge badge-low">{result.validation_issues.length}</span>
+                    </span>
+                  </h2>
+                  <ul className="issue-list">
+                    {result.validation_issues.map((issue, idx) => (
+                      <li
+                        key={idx}
+                        className={`issue-item ${
+                          issue.severity === "error" ? "issue-error" : "issue-warning"
+                        }`}
+                      >
+                        <span
+                          className={`badge ${
+                            issue.severity === "error" ? "badge-low" : "badge-medium"
+                          }`}
+                        >
+                          <span className="badge-dot" />
+                          {issue.severity}
+                        </span>
+                        <div>
+                          <strong>{issue.field}</strong>{" "}
+                          <span className="issue-code">({issue.code})</span>: {issue.message}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
               <section className="card">
                 <h2 className="section-title">
                   <span>Extracted fields (inline editable)</span>
-                  <span className="sample-meta">
-                    source: {result.source_type === "pdf_embedded_text" ? "embedded PDF text" : "Tesseract OCR"}
+                  <span className="badge badge-neutral">
+                    {result.source_type === "pdf_embedded_text" ? "Embedded PDF text" : "Tesseract OCR"}
                   </span>
                 </h2>
                 <div className="table-wrap">
@@ -469,8 +693,9 @@ export default function App() {
                         const origStr =
                           meta.value === null || meta.value === undefined ? "" : String(meta.value);
                         const isEdited = editedValues[key] !== origStr;
+                        const band = resolveBand(meta.confidence, meta.confidence_band);
                         const rowCls = meta.needs_review
-                          ? meta.confidence < 0.6
+                          ? band === "low"
                             ? "row-flagged"
                             : "row-warn"
                           : "";
@@ -485,6 +710,7 @@ export default function App() {
                             <td>
                               <input
                                 type="text"
+                                aria-label={FIELD_LABELS[key]}
                                 className={`field-input ${NUMERIC_FIELDS.has(key) ? "num" : ""} ${
                                   isEdited ? "edited" : ""
                                 }`}
@@ -494,8 +720,9 @@ export default function App() {
                               />
                             </td>
                             <td>
-                              <span className={bandClass(meta.confidence_band)}>
-                                {pct(meta.confidence)} {meta.confidence_band}
+                              <span className={bandClass(band)}>
+                                <span className="badge-dot" />
+                                {pct(meta.confidence)}
                               </span>
                             </td>
                             <td>
@@ -523,9 +750,10 @@ export default function App() {
 
               <section className="card">
                 <h2 className="section-title">
-                  <span>
-                    Line items ({editedItems.length}){" "}
-                    <span className={bandClass(result.line_items_confidence >= 0.85 ? "high" : result.line_items_confidence >= 0.6 ? "medium" : "low")}>
+                  <span className="section-title-left">
+                    Line items ({editedItems.length})
+                    <span className={bandClass(resolveBand(result.line_items_confidence))}>
+                      <span className="badge-dot" />
                       {pct(result.line_items_confidence)}
                     </span>
                   </span>
@@ -550,6 +778,7 @@ export default function App() {
                           <td>
                             <input
                               type="text"
+                              aria-label={`Line item ${idx + 1} description`}
                               className="field-input"
                               value={item.description}
                               onChange={(e) => handleItemChange(idx, "description", e.target.value)}
@@ -558,6 +787,7 @@ export default function App() {
                           <td>
                             <input
                               type="text"
+                              aria-label={`Line item ${idx + 1} quantity`}
                               className="field-input num"
                               value={item.quantity}
                               onChange={(e) => handleItemChange(idx, "quantity", e.target.value)}
@@ -566,6 +796,7 @@ export default function App() {
                           <td>
                             <input
                               type="text"
+                              aria-label={`Line item ${idx + 1} unit price`}
                               className="field-input num"
                               value={item.unit_price}
                               onChange={(e) => handleItemChange(idx, "unit_price", e.target.value)}
@@ -574,6 +805,7 @@ export default function App() {
                           <td>
                             <input
                               type="text"
+                              aria-label={`Line item ${idx + 1} amount`}
                               className="field-input num"
                               value={item.amount}
                               onChange={(e) => handleItemChange(idx, "amount", e.target.value)}
@@ -582,7 +814,7 @@ export default function App() {
                           <td style={{ textAlign: "right" }}>
                             <button
                               type="button"
-                              className="btn btn-small"
+                              className="btn btn-ghost btn-small"
                               onClick={() => handleRemoveLineItem(idx)}
                             >
                               Remove
@@ -591,42 +823,44 @@ export default function App() {
                         </tr>
                       ))}
                     </tbody>
+                    {liveMath && (
+                      <tfoot>
+                        <tr>
+                          <td colSpan={3} style={{ textAlign: "right", color: "var(--muted)" }}>
+                            Computed line items sum
+                          </td>
+                          <td style={{ textAlign: "right", fontFamily: "JetBrains Mono, monospace" }}>
+                            ${liveMath.itemsSum.toFixed(2)}
+                          </td>
+                          <td />
+                        </tr>
+                      </tfoot>
+                    )}
                   </table>
                 </div>
               </section>
 
-              {result.validation_issues.length > 0 && (
-                <section className="card">
-                  <h2 className="section-title">Validation alerts</h2>
-                  <ul className="issue-list">
-                    {result.validation_issues.map((issue, idx) => (
-                      <li key={idx} className="issue-item">
-                        <span
-                          className={`badge ${
-                            issue.severity === "error" ? "badge-low" : "badge-medium"
-                          }`}
-                        >
-                          {issue.severity}
-                        </span>
-                        <div>
-                          <strong>{issue.field}</strong> ({issue.code}): {issue.message}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-
               <section className="card">
                 <div className="section-title" style={{ marginBottom: 0 }}>
                   <span>Extracted text preview</span>
-                  <button
-                    type="button"
-                    className="btn btn-small"
-                    onClick={() => setShowRaw((v) => !v)}
-                  >
-                    {showRaw ? "Hide" : "Show"}
-                  </button>
+                  <div className="actions">
+                    {showRaw && result.raw_text_preview && (
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-small"
+                        onClick={handleCopyRaw}
+                      >
+                        {copiedRaw ? "Copied" : "Copy text"}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="btn btn-small"
+                      onClick={() => setShowRaw((v) => !v)}
+                    >
+                      {showRaw ? "Hide" : "Show"}
+                    </button>
+                  </div>
                 </div>
                 {showRaw && <pre className="preview-pre">{result.raw_text_preview}</pre>}
               </section>
