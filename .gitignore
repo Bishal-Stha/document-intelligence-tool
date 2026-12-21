@@ -30,3 +30,6 @@ frontend/.vite/
 Thumbs.db
 .vscode/
 .idea/
+
+# Vercel
+.vercel

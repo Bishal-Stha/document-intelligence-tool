@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, File, HTTPException, Response, UploadFile
+from fastapi import APIRouter, FastAPI, File, HTTPException, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
@@ -62,15 +62,23 @@ def _load_sample_index() -> list[dict[str, Any]]:
     return json.loads(GROUND_TRUTH_PATH.read_text(encoding="utf-8"))
 
 
-def _get_temp_dir() -> str | None:
+def _get_temp_dir() -> str:
     custom = os.getenv("TEMP_UPLOAD_DIR", "").strip()
     if custom:
-        Path(custom).mkdir(parents=True, exist_ok=True)
-        return custom
-    return None
+        try:
+            Path(custom).mkdir(parents=True, exist_ok=True)
+            return custom
+        except OSError:
+            pass
+    if Path("/tmp").is_dir():
+        return "/tmp"
+    return tempfile.gettempdir()
 
 
-@app.get("/health")
+router = APIRouter()
+
+
+@router.get("/health")
 def health() -> dict[str, Any]:
     return {
         "status": "ok",
@@ -81,7 +89,7 @@ def health() -> dict[str, Any]:
     }
 
 
-@app.get("/samples", response_model=list[SampleInfo])
+@router.get("/samples", response_model=list[SampleInfo])
 def list_samples() -> list[SampleInfo]:
     items = _load_sample_index()
     return [
@@ -96,7 +104,7 @@ def list_samples() -> list[SampleInfo]:
     ]
 
 
-@app.post("/samples/{sample_id}/extract", response_model=ExtractionResult)
+@router.post("/samples/{sample_id}/extract", response_model=ExtractionResult)
 def extract_sample(sample_id: str) -> ExtractionResult:
     if not SAFE_SAMPLE_ID_RE.match(sample_id):
         raise HTTPException(status_code=400, detail="Invalid sample id.")
@@ -115,7 +123,7 @@ def extract_sample(sample_id: str) -> ExtractionResult:
         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
 
 
-@app.post("/extract", response_model=ExtractionResult)
+@router.post("/extract", response_model=ExtractionResult)
 async def extract_upload(response: Response, file: UploadFile = File(...)) -> ExtractionResult:
     filename = Path(file.filename or "upload").name
     content = await file.read()
@@ -163,7 +171,7 @@ def _csv_safe(value: Any) -> str:
     return text
 
 
-@app.post("/export/csv")
+@router.post("/export/csv")
 def export_csv(payload: ExportPayload) -> StreamingResponse:
     buf = io.StringIO()
     writer = csv.writer(buf)
@@ -217,3 +225,7 @@ def export_csv(payload: ExportPayload) -> StreamingResponse:
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": f'attachment; filename="{safe_stem}_reviewed.csv"'},
     )
+
+
+app.include_router(router)
+app.include_router(router, prefix="/api")
