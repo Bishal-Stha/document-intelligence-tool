@@ -1,5 +1,7 @@
 # Document Intelligence Tool
 
+**Live demo:** https://document-intelligence-tool.vercel.app
+
 A lightweight invoice extraction tool with validation rules, per-field confidence scoring, an evaluation script, and a React UI for human review.
 
 It reads embedded PDF text directly with `pypdf`, includes a pluggable Tesseract OCR hook for PNG/JPG scans, flags suspicious fields instead of guessing quietly, and lets a reviewer fix values inline before exporting clean JSON or CSV.
